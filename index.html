@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoQuest - Acid Web3 Hunter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Space Grotesk"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              'neo-bg': '#FFFDF5',
+              'neo-black': '#050505',
+              'neo-yellow': '#FFE600', // Brighter yellow
+              'neo-pink': '#FF4D4D',   // Redder pink
+              'neo-green': '#00FF94',  // Acid green
+              'neo-blue': '#4D9FFF',
+              'neo-purple': '#B084FF',
+            },
+            boxShadow: {
+              'neo': '6px 6px 0px 0px #050505',
+              'neo-sm': '4px 4px 0px 0px #050505',
+              'neo-lg': '12px 12px 0px 0px #050505',
+              'neo-xl': '20px 20px 0px 0px #050505',
+              'neo-hover': '2px 2px 0px 0px #050505',
+            },
+            backgroundImage: {
+              'dots': 'radial-gradient(#050505 2px, transparent 2px)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #FFFDF5;
+        color: #050505;
+        overflow-x: hidden;
+      }
+      
+      /* Hide default cursor on desktop */
+      @media (hover: hover) and (pointer: fine) {
+        body, a, button, input, .cursor-pointer {
+          cursor: none;
+        }
+      }
+
+      /* Aggressive Scrollbar */
+      ::-webkit-scrollbar {
+        width: 16px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #00FF94;
+        border: 4px solid #050505;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FFE600;
+      }
+
+      /* Marquee Animations */
+      .marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        display: flex;
+      }
+      .marquee-content {
+        display: flex;
+        flex-shrink: 0;
+      }
+      .animate-scroll-left {
+        animation: scroll-left 15s linear infinite;
+      }
+      .animate-scroll-right {
+        animation: scroll-right 15s linear infinite;
+      }
+      @keyframes scroll-left {
+        from { transform: translateX(0); }
+        to { transform: translateX(-100%); }
+      }
+      @keyframes scroll-right {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(0); }
+      }
+
+      /* Noise Background */
+      .noise-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      /* Glitch Effect CSS (Backup) */
+      .glitch-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+      
+      /* Scanline Animation for Cards */
+      @keyframes scanline {
+        0% { top: -20%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 120%; opacity: 0; }
+      }
+      .animate-scanline {
+        animation: scanline 2s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+      }
+
+      /* Shake Animation for Buttons */
+      @keyframes shake {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(-1px, 1px) rotate(-1deg); }
+        50% { transform: translate(1px, -1px) rotate(1deg); }
+        75% { transform: translate(-1px, -1px) rotate(-1deg); }
+        100% { transform: translate(0, 0) rotate(0deg); }
+      }
+      .hover-shake:hover span {
+        /* display: inline-block; Removed to preserve flex layout inside buttons */
+        animation: shake 0.4s ease-in-out infinite;
+      }
+
+      /* Jagged Divider Utility */
+      .clip-jagged-bottom {
+        clip-path: polygon(
+          0% 0%, 
+          100% 0%, 
+          100% calc(100% - 20px), 
+          95% 100%, 
+          90% calc(100% - 20px), 
+          85% 100%, 
+          80% calc(100% - 20px), 
+          75% 100%, 
+          70% calc(100% - 20px), 
+          65% 100%, 
+          60% calc(100% - 20px), 
+          55% 100%, 
+          50% calc(100% - 20px), 
+          45% 100%, 
+          40% calc(100% - 20px), 
+          35% 100%, 
+          30% calc(100% - 20px), 
+          25% 100%, 
+          20% calc(100% - 20px), 
+          15% 100%, 
+          10% calc(100% - 20px), 
+          5% 100%, 
+          0% calc(100% - 20px)
+        );
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
